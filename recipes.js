@@ -2146,10 +2146,20 @@ window.recipes = [
         }
       ],
       [
-        "Add beef stock and milk (2 minutes)",
-        "Gradually pour in the beef stock while stirring, scraping up any browned bits from the pan. Slowly add the whole milk, stirring until smooth.",
+        "Add beef stock and milk",
+        "Gradually pour in the beef stock while stirring, scraping up any browned bits from the pan. Slowly add the whole milk, stirring until smooth. Allow 2 minutes for this step.",
         {
-          "id": "add-liquids"
+          "id": "add-liquids",
+          "timers": [
+            {
+              "id": "add-liquids",
+              "label": "Add beef stock and milk",
+              "value": 2,
+              "unit": "minutes",
+              "phrase": "2 minutes",
+              "legacyId": "creamy-mushroom-sauce-for-steak-add-liquids"
+            }
+          ]
         }
       ],
       [
