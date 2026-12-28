@@ -146,7 +146,7 @@ async function selectRecipe() {
     if (active.tipsSource) {
       const source = document.createElement('a');
       source.href = active.tipsSource;
-      source.textContent = 'Read the original recipe notes';
+      source.textContent = active.tipsSourceLabel || 'Read the original recipe notes';
       tips.append(source);
     }
     document.querySelector('.steps').after(tips);
@@ -203,20 +203,24 @@ filters.addEventListener('click',event=>{
 });
 
 document.addEventListener('keydown',event=>{if(!document.body.dataset.recipe&&(event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){event.preventDefault();search.focus();}});
+function redirectRecipeHash() {
+  if (document.body.dataset.recipe || !location.hash) return false;
+  const id = location.hash.slice(1);
+  const recipe = window.recipes.find(r => r.id === id || r.mergedFrom?.includes(id));
+  if (!recipe) return false;
+  location.replace(new URL(recipeURL(recipe.id, collectionQuery), document.baseURI).href);
+  return true;
+}
 (async()=>{
+  if (redirectRecipeHash()) return;
   await refreshHidden();
   await refreshPromotions();
-  const legacyRecipe=window.recipes.find(r=>r.id===location.hash.slice(1));
-  if(!document.body.dataset.recipe&&legacyRecipe){location.replace(new URL(recipeURL(legacyRecipe.id),document.baseURI).href);return;}
   if(document.body.dataset.recipe){document.querySelector('#collection').hidden=true;document.querySelector('#recipe').hidden=false;await selectRecipe();}
   else{renderList();window.mountRecipeBackup();}
   await window.mountRecipeTimers(active||null);
   await window.mountRecipeSync();
 })().catch(error=>{const status=document.createElement('p');status.className='app-error';status.setAttribute('role','alert');status.textContent=error.message||'This page could not finish loading. Please reload.';document.querySelector('main').append(status);});
-window.addEventListener('hashchange',()=>{
-  const recipe = window.recipes.find(r=>r.id===location.hash.slice(1));
-  if (!document.body.dataset.recipe && recipe) location.replace(new URL(recipeURL(recipe.id),document.baseURI).href);
-});
+window.addEventListener('hashchange', redirectRecipeHash);
 
 // Follow the rightmost painted text, without changing the title's wrapping box.
 function sizeCaptionShade(){

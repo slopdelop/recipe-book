@@ -87,19 +87,10 @@ window.ingredientPalettes = {
     ['#345d3e',['finely chopped fresh tarragon leaves','finely chopped fresh basil leaves','finely chopped fresh chives','tarragon','basil','chives','herb']],
     ['#555148',['kosher salt','salt']],['#38302c',['freshly ground black pepper','black pepper','pepper']]
   ],
-  'roast-carrot-avocado-salad': [
-    ['#81431f', ['medium mixed-color carrots','roasted carrots','carrots']],
-    ['#555148', ['sea salt','salt']], ['#38302c', ['freshly ground black pepper','black pepper','pepper']],
-    ['#6c4a2e', ['whole cumin seeds','cumin seeds']], ['#803b2d', ['small dried chiles','chiles']],
-    ['#5c5540', ['garlic','sour cream']], ['#345d3e', ['fresh thyme','thyme','mixed winter salad leaves','salad leaves','watercress']],
-    ['#535621', ['extra-virgin olive oil','olive oil']], ['#713343', ['red or white wine vinegar','red wine vinegar','wine vinegar']],
-    ['#7a481d', ['roasted orange','orange']], ['#64551e', ['lemon juice','lemon']],
-    ['#3c5c36', ['ripe avocados','avocados']], ['#624d2a', ['ciabatta','good bread']], ['#68472f', ['mixed seeds','toasted seeds']]
-  ],
   'roast-carrot-avocado-salad-jamie-oliver': [
     ['#81431f', ['carrots']], ['#6c4a2e', ['whole cumin seeds', 'cumin seeds']],
-    ['#803b2d', ['small dried chillies', 'chillies']], ['#5c5540', ['garlic', 'fat-free natural yoghurt', 'yoghurt']],
-    ['#345d3e', ['fresh thyme', 'thyme', 'winter salad leaves', 'cress']],
+    ['#803b2d', ['small dried chillies', 'chillies']], ['#5c5540', ['garlic', 'fat-free natural yoghurt', 'yoghurt', 'sour cream']],
+    ['#345d3e', ['fresh thyme', 'thyme', 'winter salad leaves', 'cress', 'watercress']],
     ['#535621', ['extra virgin olive oil', 'olive oil']],
     ['#713343', ['red or white wine vinegar', 'red wine vinegar', 'wine vinegar']],
     ['#7a481d', ['orange']], ['#64551e', ['lemon']], ['#3c5c36', ['ripe avocados', 'avocados']],

@@ -11,7 +11,7 @@
       if(showHidden?!hidden.has(recipe.id):hidden.has(recipe.id))return false;
       const tags=tagsFor(recipe);if(!selectedTags.every(tag=>tags.includes(tag)))return false;
       if(selectedMeal&&!(recipe.meals||[]).includes(selectedMeal))return false;
-      return [recipe.name,recipe.subtitle||'',recipe.displaySource||'',recipe.source||'',...(recipe.meals||[]),...tags,...recipe.ingredients.filter(Array.isArray).map(row=>row.join(' '))].join(' ').toLocaleLowerCase().includes(search);
+      return [recipe.name,recipe.subtitle||'',recipe.displaySource||'',recipe.source||'',...(recipe.searchTerms||[]),...(recipe.meals||[]),...tags,...recipe.ingredients.filter(Array.isArray).map(row=>row.join(' '))].join(' ').toLocaleLowerCase().includes(search);
     });
   }
   const api={tagsFor,availableTags,filterRecipes};root.RecipeTags=api;if(typeof module!=='undefined')module.exports=api;

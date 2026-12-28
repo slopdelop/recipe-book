@@ -47,6 +47,30 @@
     }
     return {value:next,added,updated,conflicts};
   }
-  const api={validate,change,merge,revision};
+  // Keep merged recipes' journals under their original keys for backups and sync.
+  // Qualify IDs only in the combined view so even matching IDs remain independent.
+  function combinedJournal(records, keys, action, now){
+    const changed=[];
+    if(action){
+      let key=keys[0], id=action.id;
+      if(action.type!=='add'){
+        const split=id.indexOf(':');
+        if(split<1)throw Error('Missing journal reference.');
+        key=keys[Number(id.slice(0,split))];
+        id=id.slice(split+1);
+      }
+      const out=change(records[key],{...action,id},now);
+      if(out.changed){records[key]=out.value;changed.push(key);}
+    }
+    const result={notes:[],cooks:[]};
+    keys.forEach((key,index)=>{
+      const entries=validate(records[key]);
+      for(const kind of ['notes','cooks']){
+        for(const entry of entries[kind])result[kind].push({...entry,id:`${index}:${entry.id}`});
+      }
+    });
+    return {result,changed};
+  }
+  const api={validate,change,merge,revision,combinedJournal};
   if(typeof module!=='undefined')module.exports=api;else root.RecipeJournalState=api;
 })(typeof window!=='undefined'?window:globalThis);

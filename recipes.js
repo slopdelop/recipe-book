@@ -1,5 +1,4 @@
 // Stable step IDs preserve cooking progress.
-window.retiredRecipeIds = ["onions"];
 window.recipes = [
   {
     "id": "muhammara",
@@ -682,170 +681,16 @@ window.recipes = [
     "photoClass": "photo-pork-picard"
   },
   {
-    "id": "roast-carrot-avocado-salad",
-    "name": "Roast Carrot and Avocado Salad",
-    "subtitle": "Orange & lemon dressing",
-    "category": "Salads",
-    "time": "50 min",
-    "yield": "Serves 4",
-    "source": "Jamie Oliver · Jamie at Home · Food Network",
-    "sourceUrl": "https://www.foodnetwork.com/recipes/jamie-oliver/roast-carrot-and-avocado-salad-with-orange-and-lemon-dressing-recipe-1938626",
-    "photoCredit": "Food Network / Jamie at Home · AI-upscaled",
-    "photoSource": "https://www.foodnetwork.com/recipes/jamie-oliver/roast-carrot-and-avocado-salad-with-orange-and-lemon-dressing-recipe-1938626",
-    "ingredients": [
-      [
-        "1 lb",
-        "medium mixed-color carrots, with leafy tops"
-      ],
-      [
-        "To taste",
-        "sea salt"
-      ],
-      [
-        "2 level tsp",
-        "whole cumin seeds"
-      ],
-      [
-        "1–2",
-        "small dried chiles, crumbled"
-      ],
-      [
-        "To taste",
-        "freshly ground black pepper"
-      ],
-      [
-        "2 cloves",
-        "garlic, peeled"
-      ],
-      [
-        "4 sprigs",
-        "fresh thyme, leaves picked"
-      ],
-      [
-        "As needed",
-        "extra-virgin olive oil, for the spice paste, dressing and finishing"
-      ],
-      [
-        "As needed",
-        "red or white wine vinegar (use red wine vinegar in the dressing)"
-      ],
-      [
-        "1",
-        "orange, halved"
-      ],
-      [
-        "1",
-        "lemon, halved"
-      ],
-      [
-        "3",
-        "ripe avocados"
-      ],
-      [
-        "4 slices, ½ inch thick",
-        "ciabatta or other good bread"
-      ],
-      [
-        "2 handfuls",
-        "mixed winter salad leaves, washed and dried (such as arugula, radicchio, Treviso or cavolo nero tops)"
-      ],
-      [
-        "2 bunches",
-        "watercress"
-      ],
-      [
-        "⅔ cup",
-        "sour cream"
-      ],
-      [
-        "4 tbsp",
-        "mixed seeds, toasted"
-      ]
-    ],
-    "steps": [
-      [
-        "Preheat",
-        "Heat the oven to 350°F.",
-        {
-          "id": "preheat"
-        }
-      ],
-      [
-        "Parboil the carrots",
-        "Parboil the carrots in boiling salted water for 10 minutes, until very nearly cooked. Drain and put them into a roasting pan. They need to be seasoned while still steaming hot, so make the spice paste while they cook.",
-        {
-          "id": "parboil-carrots",
-          "timers": [
-            {
-              "id": "parboil",
-              "label": "Parboil carrots",
-              "value": 10,
-              "unit": "minutes",
-              "phrase": "10 minutes",
-              "legacyId": "roast-carrot-avocado-salad-parboil"
-            }
-          ]
-        }
-      ],
-      [
-        "Make the spice paste",
-        "Using a pestle and mortar, crush the cumin seeds, crumbled dried chiles, salt and freshly ground black pepper. Add the peeled garlic and thyme leaves and pound again until you have a paste. Add enough extra-virgin olive oil to generously cover the paste and a good splash of wine vinegar, then stir together. This mixture seasons the hot carrots and becomes part of their dressing.",
-        {
-          "id": "spice-paste"
-        }
-      ],
-      [
-        "Season & roast",
-        "Pour the spice mixture over the steaming-hot carrots in the pan and coat them well. Add the orange and lemon halves, cut sides down, to roast alongside the carrots. Their juice will form the base of the dressing. Put the pan in the preheated oven and roast for 25–30 minutes, or until golden.",
-        {
-          "id": "roast-carrots",
-          "timers": [
-            {
-              "id": "roast",
-              "label": "Roast carrots and citrus",
-              "value": 25,
-              "unit": "minutes",
-              "phrase": "25–30 minutes",
-              "range": true,
-              "legacyId": "roast-carrot-avocado-salad-roast"
-            }
-          ]
-        }
-      ],
-      [
-        "Prepare the avocados",
-        "While the carrots roast, halve and peel the avocados, discarding the pits. Cut them lengthwise into wedges and place in a large bowl. Remove the carrots from the oven and add them to the avocados.",
-        {
-          "id": "prepare-avocados"
-        }
-      ],
-      [
-        "Mix the citrus dressing",
-        "Carefully use tongs to squeeze the roasted orange and lemon juice into a bowl. Add the same volume of extra-virgin olive oil and a little splash of red wine vinegar. Season with salt and pepper, pour over the carrots and avocados and mix together. Taste and correct the seasoning.",
-        {
-          "id": "citrus-dressing"
-        }
-      ],
-      [
-        "Toast & assemble",
-        "Toast or broil the ciabatta slices. Tear the toasted bread into little pieces and mix into the dressed carrot and avocado. Toss in the salad leaves and watercress, then transfer to a large platter or divide between individual plates. Spoon over the sour cream, sprinkle with the toasted mixed seeds and drizzle with extra-virgin olive oil.",
-        {
-          "id": "assemble"
-        }
-      ]
-    ],
-    "tags": [
-      "Salad",
-      "Side dish"
-    ],
-    "displaySource": "Jamie Oliver",
-    "meals": [
-      "Lunch",
-      "Dinner"
-    ]
-  },
-  {
     "id": "roast-carrot-avocado-salad-jamie-oliver",
+    "mergedFrom": ["roast-carrot-avocado-salad"],
+    "searchTerms": ["Roast Carrot and Avocado Salad", "Food Network", "sour cream", "watercress"],
+    "tipsTitle": "Food Network variation",
+    "tipsSource": "https://www.foodnetwork.com/recipes/jamie-oliver/roast-carrot-and-avocado-salad-with-orange-and-lemon-dressing-recipe-1938626",
+    "tipsSourceLabel": "View the Food Network recipe",
+    "tips": [
+      "Use 1 lb of carrots and season with sea salt and freshly ground black pepper. Toast or broil four ½-inch-thick slices of ciabatta.",
+      "Swap the cress for 2 bunches of watercress and the yoghurt for ⅔ cup of sour cream."
+    ],
     "name": "Roast Carrot & Avocado Salad",
     "subtitle": "Orange & lemon dressing · Yoghurt & cress",
     "category": "Salads",
@@ -860,7 +705,7 @@ window.recipes = [
     "toTry": false,
     "time": "50 min",
     "yield": "Serves 4",
-    "displaySource": "Jamie Oliver · Yoghurt & cress",
+    "displaySource": "Jamie Oliver",
     "source": "Jamie Oliver · Jamie at Home · JamieOliver.com",
     "sourceUrl": "https://www.jamieoliver.com/recipes/vegetables/roast-carrot-and-avocado-salad-with-orange-and-lemon-dressing/",
     "photoCredit": "JamieOliver.com",
@@ -3066,3 +2911,6 @@ window.recipes = [
     ]
   }
 ];
+
+// Keep journals from merged recipes available to sync and older backups.
+window.retiredRecipeIds = ["onions", ...window.recipes.flatMap(recipe => recipe.mergedFrom || [])];

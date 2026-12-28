@@ -16,3 +16,24 @@ test('Greek salad preserves the supplied PDF mustard quantity',()=>{
  const salad=recipes.find(r=>r.id==='greek-salad');
  assert.equal(salad.ingredients.find(row=>Array.isArray(row)&&row[1]==='Dijon mustard')[0],'½ tsp');
 });
+test('Jamie’s salad keeps the Food Network variation in a note and redirects old links',()=>{
+ const old='roast-carrot-avocado-salad', id=old+'-jamie-oliver';
+ const salads=recipes.filter(r=>r.id.startsWith(old));
+ assert.equal(salads.length,1);
+ const [salad]=salads;
+ assert.equal(salad.id,id);
+ assert.equal(salad.toTry,false);
+ assert.equal(new URL(salad.sourceUrl).hostname,'www.jamieoliver.com');
+ assert.ok(salad.mergedFrom.includes(old) && context.window.retiredRecipeIds.includes(old));
+ assert.ok(salad.ingredients.some(row=>row[0]==='150 ml'&&row[1]==='fat-free natural yoghurt'));
+ assert.ok(salad.ingredients.some(row=>row[0]==='2 punnets'&&row[1]==='cress'));
+ assert.equal(new URL(salad.tipsSource).hostname,'www.foodnetwork.com');
+ const note=salad.tips.join(' ');
+ for(const term of ['1 lb','½-inch','2 bunches of watercress','⅔ cup of sour cream']) assert.ok(note.includes(term));
+ const {filterRecipes}=require('../recipe-tags.js');
+ for(const query of ['Roast Carrot and Avocado Salad','watercress','sour cream']){
+   assert.ok(filterRecipes(recipes,{query}).includes(salad));
+ }
+ const redirect=fs.readFileSync(path.join(root,'recipes',old,'index.html'),'utf8');
+ assert.ok(redirect.includes('../'+id+'/')&&!redirect.includes('data-recipe='));
+});

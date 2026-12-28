@@ -1,6 +1,6 @@
 window.mountRecipeJournal = async function(recipe) {
   const D=RecipeData,J=RecipeJournalState,safe=D.escape;
-  const key=`recipe-book:journal:v1:${recipe.id}`;
+  const keys=[recipe.id,...(recipe.mergedFrom||[])].map(id=>`recipe-book:journal:v1:${id}`);
   const empty={notes:[],cooks:[]};
   const host=document.createElement('section');host.className='recipe-journal';host.setAttribute('aria-labelledby','journal-title');
   document.querySelector('.recipe-footer').before(host);
@@ -15,10 +15,19 @@ window.mountRecipeJournal = async function(recipe) {
   function saveDraft(){try{sessionStorage.setItem(draftKey,JSON.stringify({note:noteField.value,open:!cookForm.hidden,date:host.querySelector('#cooked-at').value,rating:host.querySelector('#cook-rating').value,text:host.querySelector('#cook-text').value}));}catch{}}
   try{const draft=JSON.parse(sessionStorage.getItem(draftKey)||'null');if(draft){noteField.value=draft.note||'';host.querySelector('#cooked-at').value=draft.date||'';host.querySelector('#cook-rating').value=draft.rating||'0';host.querySelector('#cook-text').value=draft.text||'';cookForm.hidden=!draft.open;made.setAttribute('aria-expanded',String(!!draft.open));}}catch{}
   host.querySelector('#note-form').addEventListener('input',saveDraft);cookForm.addEventListener('input',saveDraft);
-  async function refresh(){try{state=J.validate(await D.read(key,empty));render();}catch(error){D.error(status,error);}}
+  async function journal(action) {
+    const now=()=>new Date().toISOString();
+    if(keys.length===1){
+      if(!action)return J.validate(await D.read(keys[0],empty));
+      return (await D.update(keys[0],empty,current=>J.change(current,action,now()))).value;
+    }
+    const defaults=Object.fromEntries(keys.map(key=>[key,empty]));
+    const out=await D.transaction(keys,defaults,records=>J.combinedJournal(records,keys,action,now()));
+    return out.result;
+  }
+  async function refresh(){try{state=await journal();render();}catch(error){D.error(status,error);}}
   async function change(action,message){
-    const out=await D.update(key,empty,current=>J.change(current,action,new Date().toISOString()));
-    state=out.value;render();status.textContent=message;return out;
+    state=await journal(action);render();status.textContent=message;return {value:state};
   }
   function render(){
     for(const kind of ['notes','cooks']){
@@ -72,5 +81,6 @@ window.mountRecipeJournal = async function(recipe) {
   });
   const cue=document.createElement('div');cue.className='completion-cue';cue.hidden=true;cue.innerHTML='<p>Everything checked off. Made this?</p><button type="button" class="journal-secondary">Log this cook ↓</button>';document.querySelector('.ingredients').after(cue);
   cue.querySelector('button').addEventListener('click',()=>{openCook();host.querySelector('#cooking-log').scrollIntoView({behavior:'smooth',block:'center'});});
-  D.subscribe(key,refresh);await refresh();
+  for(const key of keys)D.subscribe(key,refresh);
+  await refresh();
 };
